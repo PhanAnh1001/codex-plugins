@@ -132,3 +132,23 @@ def test_generated_git_authorization_contract(core, key):
     ):
         assert requirement in instructions
     assert 'Do not commit, push, or perform destructive actions.' not in instructions
+
+
+def test_gpt_v11_core_payload_generates_exact_models(tmp_path, core):
+    payload = core[1]
+    payload['profile'] = 'gpt-mono-v1.1'
+    for key, row in payload['roles'].items():
+        row.update(profile=payload['profile'], account='v1',
+                   model='gpt-6.2-sol' if key == 'code' else 'gpt-6.1-terra',
+                   effort='medium' if key == 'code' else 'low')
+    core[0].write_text('#!/usr/bin/env python3\nimport json\nprint(' + repr(json.dumps(payload)) + ')\n')
+    result, status = install(tmp_path, core[0], True)
+    assert status == 0
+    for name, model, effort in (
+        ('hybrid-code', 'gpt-6.2-sol', 'medium'),
+        ('hybrid-collect-1', 'gpt-6.1-terra', 'low'),
+        ('hybrid-collect-2', 'gpt-6.1-terra', 'low'),
+    ):
+        generated = tomllib.loads((tmp_path / 'home/agents' / (name + '.toml')).read_text())
+        assert (generated['model'], generated['model_reasoning_effort']) == (model, effort)
+    assert all(row['account'] == 'v1' for row in result)

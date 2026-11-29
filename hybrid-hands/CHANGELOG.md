@@ -1,5 +1,19 @@
 # Changelog
 
+## Tóm tắt
+
+Release 0.5.0 cập nhật lựa chọn GPT và validator profile; dùng core canonical
+để resolve cấu hình. Chỉ thay source, không chứng nhận cài/runtime.
+
+## 0.5.0 — 2026-11-29
+
+- Đổi nhãn GPT cũ thành GPT v1.0; thêm GPT v1.1 qua `--brain gpt-v1.1`.
+  Skill giữ bước hỏi agent/context và gọi script canonical.
+- Bridge nhận `gpt-mono-v1.1` và `claude-mono-v2`, giữ schema/guard/status.
+  Generator tiếp tục lấy model/effort từ payload core, không có bảng riêng.
+- Nguồn và Social listening: chỉ dẫn trực tiếp chủ dự án ngày 29/11/2026;
+  chưa đo hoặc kết luận hiệu năng.
+
 ## 0.4.0 — 2026-11-26
 
 - `$new-agent-paseo` hỏi thêm câu Context trong cùng hộp chọn: "Context mới"

@@ -10,7 +10,7 @@ import subprocess
 import sys
 from typing import Any
 
-PROFILES = frozenset({"claude-mono", "gpt-mono", "hybrid"})
+PROFILES = frozenset({"claude-mono", "claude-mono-v2", "gpt-mono", "gpt-mono-v1.1", "hybrid"})
 ROLES = frozenset({"code", "collect", "chrome"})
 CORE_TIMEOUT_SECONDS = 20
 DEFAULT_CORE = Path("app/claude-plugins/hybrid-hands/plugins/hybrid-hands/bin/hand-ext")

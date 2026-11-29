@@ -1,6 +1,6 @@
 ---
 name: hybrid-hands
-description: Điều phối delegation theo vai của hybrid-hands cho repo có profile hybrid, gpt-mono hoặc claude-mono; dùng khi giao hand theo core policy hoặc gọi rõ $hybrid-hands.
+description: Điều phối delegation theo vai của hybrid-hands cho repo có profile hybrid, gpt-mono, gpt-mono-v1.1, claude-mono hoặc claude-mono-v2; dùng khi giao hand theo core policy hoặc gọi rõ $hybrid-hands.
 ---
 
 # Hybrid Hands

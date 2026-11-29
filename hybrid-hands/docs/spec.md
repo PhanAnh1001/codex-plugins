@@ -1,6 +1,11 @@
 # Spec: adapter hybrid-hands cho Codex
 
-Ngày: 2026-11-16. Trạng thái: thiết kế cho executor; chưa là chứng nhận runtime.
+## Tóm tắt
+
+Adapter 0.5.0 chuyển nguyên profile/model/effort từ core; dùng bridge và
+generator theo contract dưới đây, kiểm pick mới trước delegation.
+
+Ngày: 2026-11-29. Trạng thái: thiết kế cho executor; chưa là chứng nhận runtime.
 
 ## Contract sản phẩm
 
@@ -60,7 +65,7 @@ core Python hay dùng PATH fallback. Không claim source path là plugin cache
 Bridge gọi subprocess bằng argv, không shell; cwd tường minh, timeout hữu
 hạn. Chỉ gọi hai CLI JSON đã xác minh. Không gọi run, usage hay auth commands.
 
-`profile` cần profile thuộc `claude-mono|gpt-mono|hybrid`, `roles` là object.
+`profile` cần profile thuộc `claude-mono|claude-mono-v2|gpt-mono|gpt-mono-v1.1|hybrid`, `roles` là object.
 `pick` cần các field `profile`, `role`, `tier`, `provider`, `account`, `model`,
 `effort`, `backend`, `native`, `native_reason`, `guard_blocked`. Hai field
 boolean phải là boolean thật. Chấp nhận field bổ sung. Không hardcode model

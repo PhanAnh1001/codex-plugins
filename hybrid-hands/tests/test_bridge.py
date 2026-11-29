@@ -71,6 +71,22 @@ class BridgeTests(unittest.TestCase):
                 with self.assertRaises(bridge.AdapterError):
                     bridge.run_core('profile', self.root, self.core)
 
+    def test_new_canonical_profiles_preserve_guard_and_validation(self):
+        for profile in ('gpt-mono-v1.1', 'claude-mono-v2'):
+            with self.subTest(profile=profile):
+                self.write_core({'profile': profile, 'roles': {}})
+                payload, status = bridge.run_core('profile', self.root, self.core)
+                self.assertEqual((payload['profile'], status), (profile, 0))
+                blocked = {**self.payload, 'profile': profile, 'guard_blocked': True}
+                self.write_core(blocked, status=7)
+                self.assertEqual(self.run_pick(), (blocked, 7))
+                self.write_core({**blocked, 'native': True})
+                with self.assertRaises(bridge.AdapterError):
+                    self.run_pick()
+                self.write_core({**blocked, 'effort': None})
+                with self.assertRaises(bridge.AdapterError):
+                    self.run_pick()
+
     def test_invalid_pick_fields(self):
         for field, value in [('native', 1), ('guard_blocked', 'false'), ('model', ''),
                              ('effort', None), ('native_reason', None), ('role', 'code'),

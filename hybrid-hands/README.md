@@ -1,14 +1,17 @@
 # Hybrid Hands cho Codex
 
-Adapter 0.2.1 đóng gói workflow skill và script mỏng cho core hybrid-hands
-0.66.0. Source adapter ở `~/app/codex-plugins/hybrid-hands`; core tiếp tục ở
+## Tóm tắt
+
+Adapter 0.5.0 đóng gói workflow skill và script mỏng cho core hybrid-hands
+`>=0.73.0` để dùng các lựa chọn GPT mới. Source adapter ở
+`~/app/codex-plugins/hybrid-hands`; core tiếp tục ở
 `~/app/claude-plugins/hybrid-hands`. Adapter không sao chép policy hay bảng
 model, không đổi profile/account. Hook SessionStart nạp đầy đủ skill khi
 startup/resume ở phiên gốc; xem [contract và kiểm chứng](docs/startup-hook.md).
 
 Gọi `$hybrid-hands` để lấy profile/pick trước delegation. Workflow đầy đủ ở
 [SKILL.md](plugins/hybrid-hands/skills/hybrid-hands/SKILL.md).
-Gọi `$new-agent-paseo` để chọn loại agent (GPT v1, Claude v1, Claude v2), đổi repo sang gpt-mono và mở phiên Paseo main brain
+Gọi `$new-agent-paseo` để chọn loại agent (GPT v1.0, GPT v1.1, Claude v1, Claude v2), đặt profile theo lựa chọn và mở phiên Paseo main brain
 ([SKILL.md](plugins/hybrid-hands/skills/new-agent-paseo/SKILL.md)).
 [Plan](docs/plan.md) và [spec](docs/spec.md) ghi phạm vi và điều kiện kiểm
 chứng; [changelog](CHANGELOG.md) ghi thay đổi release.
@@ -86,7 +89,22 @@ Các lệnh trên là hướng dẫn, không chứng nhận đã cài ở home t
 kết quả cài đặt, discovery và native invocation; không suy invocation từ
 file agent đã sinh hoặc plugin đã cài.
 
-## Tương thích model mới
+## Lựa chọn GPT và tương thích model mới
+
+GPT v1.0 dùng profile `gpt-mono` (alias `gpt-mono-v1.0`), brain
+`gpt-6.1-sol high`, code `gpt-6.1-sol low`. GPT v1.1 dùng profile
+`gpt-mono-v1.1`, brain `gpt-6.2-sol high`, code `gpt-6.2-sol medium`.
+Collect vẫn `gpt-6.1-terra low`; tài khoản provider Codex vẫn v1. Bridge
+chấp nhận các profile canonical này và `claude-mono-v2`; generator tiếp tục
+lấy model/effort từ core. Dùng script canonical qua `$new-agent-paseo`,
+không tự chép bảng model vào adapter.
+
+### Nguồn và Social listening cho lựa chọn GPT
+
+Chỉ dẫn trực tiếp của chủ dự án ngày 29/11/2026. Đây là cấu hình đã chọn,
+không phải kết luận nhanh hơn hay tốt hơn; chưa đo hiệu năng.
+
+### Chuyển nguyên model từ core
 
 Sol/Astra6.2 được chuyển nguyên từ core sang pick/agent; cần core0.67.2
 để chọn qua profile/model CLI. Không đổi default hoặc luật chọn model cũ,
