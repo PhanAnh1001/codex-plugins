@@ -1,0 +1,20 @@
+{
+  "name": "goal-rotation",
+  "version": "0.1.0",
+  "description": "Record goal progress and resume work across Codex sessions.",
+  "author": {
+    "name": "Local"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Goal Rotation",
+    "shortDescription": "Save and resume goal progress.",
+    "developerName": "Local",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": "Use $goal-rotation:session-handoff to save or resume a goal."
+  }
+}

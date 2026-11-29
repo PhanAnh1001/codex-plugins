@@ -1,0 +1,20 @@
+{
+  "name": "goal-rotation-local",
+  "interface": {
+    "displayName": "Goal Rotation (local)"
+  },
+  "plugins": [
+    {
+      "name": "goal-rotation",
+      "source": {
+        "source": "local",
+        "path": "./plugins/goal-rotation"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
