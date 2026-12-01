@@ -2,8 +2,15 @@
 
 ## Tóm tắt
 
-Release 0.5.0 cập nhật lựa chọn GPT và validator profile; dùng core canonical
-để resolve cấu hình. Chỉ thay source, không chứng nhận cài/runtime.
+Release 0.6.0 thêm luật DB/container test vào skill khởi động: chỉ tạo khi
+bắt buộc, ưu tiên lệnh tự dọn, ai tạo thì dọn container và volume. Chỉ thay
+source, không chứng nhận cài/runtime.
+
+## 0.6.0 — 2026-12-01
+
+- Thêm đoạn luật DB/container test vào `skills/hybrid-hands/SKILL.md`, cùng
+  nội dung luật `DB/CONTAINER TEST` của hybrid-hands Claude 0.74.0.
+- Nguồn: chỉ dẫn trực tiếp của chủ dự án ngày 01/12/2026.
 
 ## 0.5.0 — 2026-11-29
 

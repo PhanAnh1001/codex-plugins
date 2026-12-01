@@ -98,6 +98,15 @@ Không in/hiện giá trị `.env`, token, credential ở bất kỳ tầng nào
 Không đọc `.env` bằng lệnh hay tool hiện giá trị: `cat`, `head`, `tail`, `grep`, `sed`, `awk`, `less`, `more`, `rg`, `Read`, kể cả có che phần sau dấu `=`.
 Không đọc hay in token, auth.json, file credential. Không giao hand ngoài việc cần secret hay dữ liệu khách hàng. Chỉ dùng code và fixtures giả công khai được; không đọc transcript/log thật. Không gọi API trả phí, không tạo hay dùng API key.
 
+Luật DB/container test (chép nguyên văn vào brief hand khi việc có thể đụng
+DB): chỉ tạo DB hay container test mới khi bắt buộc; ưu tiên lệnh test có sẵn
+của repo tự tạo rồi tự xoá (target có `trap`/`--rm`, Testcontainers có Ryuk),
+không `docker run` DB tay khi lệnh có sẵn đủ dùng. Ai tạo thì người đó dọn:
+xong việc (kể cả khi lỗi) xoá container cùng volume (`docker rm -v`,
+`docker volume rm`) nếu không còn cần, kiểm lại bằng `docker ps -a`/`docker
+volume ls` trước khi báo cáo; DB phải giữ lại thì ghi tên và lý do trong báo
+cáo. Không xoá DB, container hay volume không do mình tạo.
+
 Brain review diff và kết quả thật trước khi kết luận. Báo riêng source/test,
 discovery, native invocation, home/version/path được nạp và nhu cầu reload;
 thiếu evidence ghi chưa kiểm chứng. Native không tạo ledger hand-ext; không
