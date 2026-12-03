@@ -1,0 +1,20 @@
+{
+  "name": "summary-first-docs",
+  "version": "1.2.1",
+  "description": "Summary-first documentation, citations, living solutions, end-user feature lists, saved research and public X posts.",
+  "author": {
+    "name": "summary-first-docs"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Summary First Docs",
+    "shortDescription": "Write structured, sourced project documentation.",
+    "developerName": "Local",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": "Use $structuring-documents for this document."
+  }
+}

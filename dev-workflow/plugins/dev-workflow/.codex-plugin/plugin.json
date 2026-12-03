@@ -1,0 +1,16 @@
+{
+  "name": "dev-workflow",
+  "version": "0.12.1",
+  "description": "Codex development workflow: lane triage, spec/plan, bug evidence, traceability and closeout.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Dev Workflow",
+    "shortDescription": "Evidence-based development workflows.",
+    "developerName": "Local",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ]
+  }
+}

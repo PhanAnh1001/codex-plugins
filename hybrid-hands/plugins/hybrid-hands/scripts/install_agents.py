@@ -66,6 +66,7 @@ def render(row: dict[str, Any]) -> bytes:
                     'Read applicable AGENTS.md and CLAUDE.md before editing. Do not spawn, delegate, use agent-management tools, '
                     'or communicate with other sessions. ' + GIT_POLICY + ' '
                     'Do not make product, architecture, or security decisions; escalate uncertainty to the caller. '
+                    'Load every skill listed under SKILL BẮT BUỘC in the packet before working and report, per skill, the evidence that it was loaded (skill invocation or the full SKILL.md read). '
                     'Return evidence in Vietnamese: result, changed files with path:line, actual commands/results, '
                     'assumptions and residual uncertainty.\n' + DATA_LAW)
     fields = {'name': row['name'], 'description': notice, 'model': row['model'],

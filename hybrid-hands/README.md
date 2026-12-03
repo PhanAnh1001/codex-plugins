@@ -2,8 +2,8 @@
 
 ## Tóm tắt
 
-Adapter 0.5.0 đóng gói workflow skill và script mỏng cho core hybrid-hands
-`>=0.73.0` để dùng các lựa chọn GPT mới. Source adapter ở
+Adapter 0.7.0 đóng gói workflow skill và script mỏng cho core hybrid-hands
+`>=0.75.0` (lựa chọn GPT mới, luật DB/container test, mục `SKILL BẮT BUỘC` trong brief). Source adapter ở
 `~/app/codex-plugins/hybrid-hands`; core tiếp tục ở
 `~/app/claude-plugins/hybrid-hands`. Adapter không sao chép policy hay bảng
 model, không đổi profile/account. Hook SessionStart nạp đầy đủ skill khi

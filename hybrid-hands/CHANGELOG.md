@@ -2,9 +2,18 @@
 
 ## Tóm tắt
 
-Release 0.6.0 thêm luật DB/container test vào skill khởi động: chỉ tạo khi
-bắt buộc, ưu tiên lệnh tự dọn, ai tạo thì dọn container và volume. Chỉ thay
-source, không chứng nhận cài/runtime.
+Release 0.7.0 thêm mục `SKILL BẮT BUỘC` vào brief và yêu cầu hand báo bằng
+chứng nạp từng skill, theo hybrid-hands Claude 0.75.0. Chỉ thay source, không
+chứng nhận cài/runtime.
+
+## 0.7.0 — 2026-12-03
+
+- Skill `hybrid-hands`: brief có mục `SKILL BẮT BUỘC`; hand trả bằng chứng nạp
+  từng skill; thiếu bằng chứng thì brain coi kết quả chưa đạt.
+- `install_agents.py`: agent sinh ra (`hybrid-code`, `hybrid-collect-*`) có
+  thêm luật nạp skill bắt buộc và báo bằng chứng.
+- Đã chạy bridge `profile`/`pick` với core 0.75.0: schema không đổi.
+- Nguồn: hybrid-hands Claude 0.75.0 (`5b926fb`).
 
 ## 0.6.0 — 2026-12-01
 

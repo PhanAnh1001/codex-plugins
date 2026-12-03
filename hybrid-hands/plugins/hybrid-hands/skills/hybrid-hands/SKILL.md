@@ -78,7 +78,11 @@ profile/pick hay tự thay đổi runtime.
 ## Brief và bàn giao
 
 Brief phải có objective, phạm vi ghi/ownership, non-goals, acceptance,
-source liên quan và lệnh kiểm chứng hẹp. Các hand không cùng sửa file hay
+source liên quan và lệnh kiểm chứng hẹp. Brief có mục `SKILL BẮT BUỘC`:
+tên các skill hand phải nạp, gộp mọi loại việc phù hợp trong bảng skill của
+repo, ghi `KHÔNG` nếu không áp dụng; mục trả về yêu cầu hand ghi bằng chứng đã
+nạp từng skill (gọi skill hoặc đọc toàn bộ SKILL.md). Brain thấy thiếu bằng
+chứng thì coi kết quả chưa đạt. Các hand không cùng sửa file hay
 phụ thuộc đồng thời. Ghi rõ hand không một mình, giữ thay đổi của người khác;
 không delegation, quản lý/giao tiếp phiên khác hay mở side-session.
 
