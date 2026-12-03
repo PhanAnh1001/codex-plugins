@@ -1,0 +1,19 @@
+{
+  "name": "machine-guard",
+  "version": "0.1.0",
+  "description": "Memory-safe search, a RAM ceiling for heavy commands, and macOS kernel panic diagnosis.",
+  "author": {
+    "name": "Local"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Machine Guard",
+    "shortDescription": "Keep the Mac from running out of memory.",
+    "developerName": "Local",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": "Use $machine-guard:safe-search before searching across many repositories."
+  }
+}
