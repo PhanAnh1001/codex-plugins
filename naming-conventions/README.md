@@ -1,3 +1,5 @@
+<!-- Bản sinh tự động từ claude-plugins: naming-conventions/README.codex.md. Sửa ở nguồn đó, không sửa bản này. -->
+
 # naming-conventions (Codex)
 
 ## Tóm tắt
@@ -19,7 +21,4 @@ codex plugin list --marketplace naming-conventions-local --json
 
 ## 2. Nguồn chuẩn
 
-Không sửa `plugins/naming-conventions/skills/` và version ở đây: chúng được sinh từ
-`claude-plugins/naming-conventions/plugins/naming-conventions/` bởi `claude-plugins/scripts/codex_sync.py`.
-Hook `post-commit` của `claude-plugins` tự chép, đặt version, chạy `codex plugin add`, kiểm cache và commit
-các đường dẫn này ở đây; hook `pre-push` push `main` của repo này. Lịch sử thay đổi xem CHANGELOG bên Claude.
+Cả gói này là bản sinh: skill, version, README và CHANGELOG được `scripts/codex_sync.py` của `claude-plugins` sinh từ `naming-conventions/plugins/naming-conventions/` (skill, version), `naming-conventions/README.codex.md` (README này) và `naming-conventions/plugins/naming-conventions/CHANGELOG.md`. Không sửa tay ở đây; sửa ở các file nguồn đó rồi commit. Hook `post-commit` của `claude-plugins` tự chép kèm dòng chú thích nguồn, đặt version, chạy `codex plugin add`, kiểm cache và commit ở repo này; `pre-push` push `main` của repo này. Kiểm lệch từ checkout `claude-plugins`: `python3 scripts/codex_sync.py naming-conventions --check`.

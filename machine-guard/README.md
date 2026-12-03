@@ -1,3 +1,5 @@
+<!-- Bản sinh tự động từ claude-plugins: machine-guard/README.codex.md. Sửa ở nguồn đó, không sửa bản này. -->
+
 # machine-guard (Codex)
 
 ## Tóm tắt
@@ -20,7 +22,4 @@ codex plugin list --marketplace machine-guard-local --json
 
 ## 2. Nguồn chuẩn
 
-Không sửa `plugins/machine-guard/skills/` và version ở đây: chúng được sinh từ
-`claude-plugins/machine-guard/plugins/machine-guard/` bởi `claude-plugins/scripts/codex_sync.py`. Hook
-`post-commit` của `claude-plugins` tự chép, đặt version, chạy `codex plugin add`, kiểm cache và commit các
-đường dẫn này ở đây; hook `pre-push` push `main` của repo này. Lịch sử thay đổi xem CHANGELOG bên Claude.
+Cả gói này là bản sinh: skill, version, README và CHANGELOG được `scripts/codex_sync.py` của `claude-plugins` sinh từ `machine-guard/plugins/machine-guard/` (skill, version), `machine-guard/README.codex.md` (README này) và `machine-guard/plugins/machine-guard/CHANGELOG.md`. Không sửa tay ở đây; sửa ở các file nguồn đó rồi commit. Hook `post-commit` của `claude-plugins` tự chép kèm dòng chú thích nguồn, đặt version, chạy `codex plugin add`, kiểm cache và commit ở repo này; `pre-push` push `main` của repo này. Kiểm lệch từ checkout `claude-plugins`: `python3 scripts/codex_sync.py machine-guard --check`.
