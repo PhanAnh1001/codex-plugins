@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Bản sinh tự động từ claude-plugins: machine-guard/plugins/machine-guard/skills/safe-search/scripts/mem_guard.py. Sửa ở nguồn đó, không sửa bản này.
 """Run a command with a memory ceiling on its whole process tree.
 
 Usage: mem_guard.py [--max-mb 2048] [--timeout SEC] [--interval 0.1] -- <command> [args...]

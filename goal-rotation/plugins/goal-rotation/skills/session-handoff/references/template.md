@@ -1,4 +1,5 @@
-<!-- Đồng bộ từ claude-plugins: goal-rotation/plugins/goal-rotation/skills/session-handoff. Sửa ở nguồn đó. -->
+<!-- Bản sinh tự động từ claude-plugins: goal-rotation/plugins/goal-rotation/skills/session-handoff/references/template.md. Sửa ở nguồn đó, không sửa bản này. -->
+
 <!-- Ported from three-days-apps: .claude/skills/session-handoff/references/template.md (d53c6555). -->
 
 # Khuôn file bàn giao

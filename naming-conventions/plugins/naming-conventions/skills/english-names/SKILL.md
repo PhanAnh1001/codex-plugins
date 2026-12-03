@@ -3,6 +3,8 @@ name: english-names
 description: Keep every machine-facing name in English - code identifiers, database tables, columns, enum and status values, stored or exchanged JSON/YAML keys, keys inside user-defined schemas (field and table keys of an extraction template), codes, slugs, file and directory names, env vars, metric and event names, test names - while labels, hints, messages and docs stay in the project language. Never derive a key by transliterating a Vietnamese label. Use when naming anything that a program stores, matches or exchanges, when a model or a user label produces keys, when renaming existing keys, and when reviewing a diff for names. Vietnamese triggers - "đặt tên", "tên trường", "khoá trường", "key", "tên cột", "tên bảng", "tên file", "mã mẫu", "slug", "tiếng Anh".
 ---
 
+<!-- Bản sinh tự động từ claude-plugins: naming-conventions/plugins/naming-conventions/skills/english-names/SKILL.md. Sửa ở nguồn đó, không sửa bản này. -->
+
 # English names
 
 ## Summary

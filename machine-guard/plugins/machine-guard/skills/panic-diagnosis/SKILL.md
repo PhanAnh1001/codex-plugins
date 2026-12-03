@@ -3,6 +3,8 @@ name: panic-diagnosis
 description: Giải thích vì sao máy Mac vừa tự khởi động lại hoặc kernel panic (watchdog timeout, "no checkins from watchdogd", "userspace watchdog timeout", máy treo rồi restart) dựa trên báo cáo panic-full trong /Library/Logs/DiagnosticReports và log kernel trước lúc panic. Chạy panic_report.py để lấy mốc thời gian, tình trạng bộ nhớ, tiến trình và nhóm ứng dụng chiếm nhiều nhất, rồi lần ra lệnh gây ra. Từ khoá - "máy restart", "kernel panic", "panic(cpu", "watchdog timeout", "máy treo", "tự khởi động lại", "giải thích lỗi restart".
 ---
 
+<!-- Bản sinh tự động từ claude-plugins: machine-guard/plugins/machine-guard/skills/panic-diagnosis/SKILL.md. Sửa ở nguồn đó, không sửa bản này. -->
+
 # Chẩn đoán panic và tự khởi động lại trên macOS
 
 **Tóm tắt:** chạy `scripts/panic_report.py` (thư mục của skill này) để tóm tắt báo cáo panic mới nhất,

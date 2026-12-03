@@ -3,7 +3,7 @@ name: session-handoff
 description: Dùng khi chủ dự án nói "Tiếp tục goal <tên hoặc ID>", đặt Goal bằng /goal, yêu cầu lưu tiến độ goal, đọc file bàn giao, làm tiếp phiên trước hoặc chốt đợt. Đặt Goal tích hợp khi phiên hỗ trợ, mở đúng hồ sơ của dự án và ghi tiến độ cùng link bàn giao.
 ---
 
-<!-- Đồng bộ từ claude-plugins: goal-rotation/plugins/goal-rotation/skills/session-handoff. Sửa ở nguồn đó. -->
+<!-- Bản sinh tự động từ claude-plugins: goal-rotation/plugins/goal-rotation/skills/session-handoff/SKILL.md. Sửa ở nguồn đó, không sửa bản này. -->
 
 <!-- Ported from three-days-apps: .claude/skills/session-handoff/SKILL.md (d53c6555). -->
 

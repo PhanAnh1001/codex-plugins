@@ -3,6 +3,8 @@ name: safe-search
 description: Tìm chuỗi hay chạy lệnh nặng mà không làm máy cạn bộ nhớ - dùng trước khi tìm trên nhiều repo hoặc cả thư mục ~/app, khi định dùng git grep (nhất là -i trên HEAD/commit), khi script lặp qua nhiều repo, hoặc chạy lệnh có thể ngốn RAM (build lớn, quét dữ liệu). Chọn công cụ an toàn (rg) và bọc lệnh bằng mem_guard.py để tự dừng khi vượt trần bộ nhớ. Từ khoá - "tìm trong các repo", "quét ~/app", "git grep", "tìm toàn bộ", "lệnh nặng", "giới hạn bộ nhớ", "mem-guard", "máy treo", "hết RAM".
 ---
 
+<!-- Bản sinh tự động từ claude-plugins: machine-guard/plugins/machine-guard/skills/safe-search/SKILL.md. Sửa ở nguồn đó, không sửa bản này. -->
+
 # Tìm kiếm và chạy lệnh nặng an toàn bộ nhớ
 
 **Tóm tắt:** máy làm việc chỉ có 8 GB RAM và thường đã có Docker, Chrome, Teams chiếm 15+ GB (phần lớn

@@ -1,6 +1,6 @@
 {
   "name": "machine-guard",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Memory-safe search, a RAM ceiling for heavy commands, and macOS kernel panic diagnosis.",
   "author": {
     "name": "Local"

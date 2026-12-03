@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Bản sinh tự động từ claude-plugins: machine-guard/plugins/machine-guard/skills/panic-diagnosis/scripts/panic_report.py. Sửa ở nguồn đó, không sửa bản này.
 """Summarise a macOS kernel panic report (panic-full-*.panic) to find its cause.
 
 Usage: panic_report.py [PANIC_FILE] [--top 15] [--log] [--log-minutes 12]
