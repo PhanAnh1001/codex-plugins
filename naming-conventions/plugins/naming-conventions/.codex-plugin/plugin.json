@@ -1,0 +1,19 @@
+{
+  "name": "naming-conventions",
+  "version": "0.1.0",
+  "description": "English machine-facing names (stored keys, columns, codes, file names, identifiers); human-facing text stays in the project language.",
+  "author": {
+    "name": "Local"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Naming Conventions",
+    "shortDescription": "Keep keys, columns, codes and file names in English.",
+    "developerName": "Local",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": "Use $naming-conventions:english-names before naming keys, columns, codes or files."
+  }
+}

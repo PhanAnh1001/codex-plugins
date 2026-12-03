@@ -1,0 +1,20 @@
+{
+  "name": "naming-conventions-local",
+  "interface": {
+    "displayName": "Naming Conventions (local)"
+  },
+  "plugins": [
+    {
+      "name": "naming-conventions",
+      "source": {
+        "source": "local",
+        "path": "./plugins/naming-conventions"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
