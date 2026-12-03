@@ -2,7 +2,7 @@
 
 ## Tóm tắt
 
-Plugin 0.1.0 cung cấp skill `session-handoff` để ghi tiến độ Goal và tiếp tục ở phiên Codex khác. Người bảo trì có thể kiểm tra gói bằng marketplace local trong thư mục Codex tạm. Khi chỉnh skill, cập nhật nguồn chuẩn ở plugin Claude rồi đồng bộ sang gói này.
+Plugin cung cấp skill `session-handoff` để ghi tiến độ Goal và tiếp tục ở phiên Codex khác. Thư mục `plugins/goal-rotation/skills/` và version trong manifest là bản sinh tự động từ plugin Claude `goal-rotation` (repo `claude-plugins`), không sửa tay. Người bảo trì có thể kiểm tra gói bằng marketplace local trong thư mục Codex tạm.
 
 ## Sử dụng và kiểm tra gói
 
@@ -38,15 +38,7 @@ PY
 
 ## Đồng bộ skill
 
-Nguồn chuẩn là `claude-plugins: goal-rotation/plugins/goal-rotation/skills/session-handoff`. Hai file trong gói Codex được tạo từ nguồn này và có chú thích chỉ về script đồng bộ. Từ thư mục `goal-rotation/` của repo Claude, chạy lệnh dưới đây với đường dẫn tới hai repo trên máy. [Repo claude-plugins](https://github.com/PhanAnh1001/claude-plugins)
-
-```sh
-node scripts/sync-session-handoff.mjs \
-  --codex-root /path/to/codex-plugins \
-  --project-root /path/to/three-days-apps
-```
-
-Thêm `--check` để kiểm tra các bản đồng bộ.
+Nguồn chuẩn là `claude-plugins: goal-rotation/plugins/goal-rotation/skills/session-handoff`. Từ 0.1.2, mỗi commit sửa nguồn đó chạy hook `post-commit` của `claude-plugins` (`scripts/codex_sync.py`): chép skill kèm dòng chú thích nguồn trong từng file, đặt version bằng bản Claude, cài lại trong Codex và commit thư mục skill cùng manifest ở repo này; `pre-push` push repo này. Kiểm lệch từ checkout `claude-plugins`: `python3 scripts/codex_sync.py goal-rotation --check`. [Repo claude-plugins](https://github.com/PhanAnh1001/claude-plugins)
 
 ## Social listening
 
