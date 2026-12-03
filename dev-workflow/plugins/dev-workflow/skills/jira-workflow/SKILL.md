@@ -1,6 +1,6 @@
 ---
 name: jira-workflow
-description: Keep Jira in step with the development work using an explicitly connected supported Jira tool, driven by the [jira] section of .claude/dev-workflow.toml — search for an existing issue before creating one, create issues under the configured epic/label structure with a description in the configured language and sections, estimate as (AI research + AI coding/testing + human reading/deciding, minimum) × estimate_factor with the breakdown in the description, and on Done log the real time spent and set remaining to 0. Always dry-runs and shows the list before bulk changes; never prints a PAT. Use for any Jira action tied to dev work, including from session-closeout. Triggers on "jira", "tạo task", "tạo issue", "log work", "log giờ", "đóng task", "chuyển Done", "estimate", "ước lượng", "cập nhật jira", "update jira theo kết quả", "log work hôm nay", "cập nhật jira rồi log work", "báo cáo tuần", "weekly report". No Jira tool is bundled with this Codex port.
+description: Keep Jira in step with the development work using an explicitly connected supported Jira tool, driven by the [jira] section of .claude/dev-workflow.toml — search for an existing issue before creating one, create issues under the configured epic/label structure with a description in the configured language and sections, estimate in active session time calibrated on the logged time of past Done issues, breakdown in the description, and on Done log the real time spent and set remaining to 0. Always dry-runs and shows the list before bulk changes; never prints a PAT. Use for any Jira action tied to dev work, including from session-closeout. Triggers on "jira", "tạo task", "tạo issue", "log work", "log giờ", "đóng task", "chuyển Done", "estimate", "ước lượng", "cập nhật jira", "update jira theo kết quả", "log work hôm nay", "cập nhật jira rồi log work", "báo cáo tuần", "weekly report". No Jira tool is bundled with this Codex port.
 ---
 
 <!-- Bản port tự động từ claude-plugins: dev-workflow/plugins/dev-workflow/skills/jira-workflow/SKILL.md. Phần chung sửa ở nguồn đó; chỉ sửa ở đây phần riêng cho Codex. -->
@@ -65,19 +65,49 @@ Prepare the complete issue payload and show it before writing. Use the connected
 
 ## 3. Estimate
 
-### 3.1 Formula
+### 3.1 What the number means
+
+The estimate predicts the worklog that §4.2 will record: **active session time** measured from the
+transcript (gaps over 30 minutes are idle), not the hours a person would need to type the change. Both
+numbers must use the same unit, or every estimate is inflated.
+
+### 3.2 Calibrate against past issues first
+
+1. Pick the reference class: the last ~30 issues of `jira.project` that are Done and have logged time.
+
+   Use the connected Jira tool: JQL
+   `project = <KEY> AND status = Done AND timespent > 0 ORDER BY updated DESC`, then read each issue's
+   time tracking (original estimate, time spent).
+
+2. Note the logged time of two or three issues most like this one (same module, same kind of change) and
+   the ratio logged / estimate over the whole class.
+3. Start from the logged time of the similar issues, not from a task-by-task sum.
+
+Measured on one project (37 Done issues, 11/2026-12/2026): logged / estimate median 0.57, total 108h
+logged against 177h estimated; issues estimated at 8h or more logged 0.09-0.82 of the estimate (median
+about 0.3); the largest single logged issue was 10h. Two estimates of 24h and 17h for multi-task plans
+logged about 2h and 1.5h.
+
+### 3.3 Formula and caps
 
 `estimate = (AI research + AI coding/testing + human reading/deciding) × jira.estimate_factor`
 
-- Each component is the **minimum** realistic time for agent-driven work, not the time a person would
-  take to type it. Only machine-bound work (long runs, real data re-processing) stays large.
-- Round **up** to the next half hour.
-- Write the breakdown (three components, factor, result) into the description's details section so the
-  number can be audited. Keep the method out of the summary line.
+- Each component is the **minimum** realistic active session time. Hands (subagents) run in parallel:
+  count wall time, not the sum of hand runs. Only machine-bound work (long test or data runs, real data
+  re-processing, image builds and rollouts) stays large.
+- A plan task carried out by an agent usually takes 10-30 minutes of session time; never price plan
+  tasks at human speed and add them up. The issue estimate is the calibrated number from §3.2, and the
+  plan's per-task estimates must add up to it.
+- An estimate above the largest logged time in the reference class needs a named machine-bound reason in
+  the breakdown; otherwise split the issue or lower the estimate.
+- Apply `jira.estimate_factor` once, then round **up** to the next half hour.
+- Write the breakdown (three components, factor, the similar issues used, result) into the description's
+  details section so the number can be audited. Keep the method out of the summary line.
 
-### 3.2 Example
+### 3.4 Example
 
-Research 0.5h + coding/testing 1.5h + human review 0.5h = 2.5h × 1.1 = 2.75h → **3h**.
+Similar issues logged 1h, 1.5h and 2h. Research 0.25h + coding/testing 1h + human review 0.5h = 1.75h ×
+1.1 = 1.93h → **2h**.
 
 ## 4. Progress and Done
 
