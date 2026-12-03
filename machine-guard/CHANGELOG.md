@@ -2,8 +2,8 @@
 
 ## Tóm tắt
 
-Bản 0.1.0 đưa hai skill `safe-search` và `panic-diagnosis` của plugin Claude `machine-guard` 0.1.0 vào
-marketplace local của Codex. Nguồn chuẩn và cách đồng bộ có trong [README](README.md).
+Từ 0.1.1, skill và version được đồng bộ tự động từ plugin Claude `machine-guard`; lịch sử thay đổi nội dung
+ghi ở CHANGELOG bên `claude-plugins/machine-guard`. Bản 0.1.0 là lần chép tay đầu tiên.
 
 ## 0.1.0 — 2026-12-03
 
