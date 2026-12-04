@@ -1,6 +1,6 @@
 {
   "name": "signal-listening",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Daily signal collection, an append-only signal ledger and decision scorecards for any research topic, configured per repository.",
   "author": {
     "name": "Local"
