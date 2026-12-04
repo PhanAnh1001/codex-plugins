@@ -1,0 +1,19 @@
+{
+  "name": "signal-listening",
+  "version": "0.1.0",
+  "description": "Daily signal collection, an append-only signal ledger and decision scorecards for any research topic, configured per repository.",
+  "author": {
+    "name": "Local"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Signal Listening",
+    "shortDescription": "Daily signals tied to project decisions.",
+    "developerName": "Local",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": "Use $signal-listening:daily-listening to run today's signal listening job for this repository."
+  }
+}
